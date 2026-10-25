@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>FRITZ!DECT Steckdosen</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>FRITZ!DECT Steckdosen</h1>
+    <div class="header-actions">
+      <button id="refresh-btn" title="Aktualisieren" aria-label="Aktualisieren">
+        <svg id="refresh-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+          <path d="M20 4v5h-5" />
+        </svg>
+      </button>
+      <button id="settings-btn" title="Einstellungen" aria-label="Einstellungen">⚙</button>
+    </div>
+  </header>
+
+  <div id="content">
+    <p class="hint">Lade …</p>
+  </div>
+
+  <template id="switch-row-template">
+    <div class="switch-row">
+      <div class="switch-info">
+        <span class="switch-name"></span>
+        <span class="switch-power"></span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

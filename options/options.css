@@ -1,0 +1,100 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 420px;
+  margin: 2rem auto;
+  color: #1a1a1a;
+}
+
+h1 {
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.hint {
+  color: #555;
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+input {
+  padding: 0.45rem 0.5rem;
+  font-size: 0.95rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #0f7acc;
+  color: white;
+}
+
+button:hover {
+  background: #0a3160;
+}
+
+button#test-btn {
+  background: #eee;
+  color: #1a1a1a;
+}
+
+.status {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.status.error {
+  color: #c0392b;
+}
+
+.status.success {
+  color: #1e8449;
+}
+
+.notice {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
+  background: #f7f7f7;
+  border-left: 4px solid #0f7acc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.notice p {
+  margin: 0 0 0.9rem;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice code {
+  background: #eee;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}

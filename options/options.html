@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>FRITZ!DECT Steckdosen – Einstellungen</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <h1>FRITZ!DECT Steckdosen</h1>
+  <p class="hint">
+    Zugangsdaten eines FRITZ!Box-Benutzers mit Berechtigung für
+    „Smart Home“ bzw. „FRITZ!Box Einstellungen“.
+  </p>
+
+  <form id="settings-form">
+    <label for="address">FRITZ!Box-Adresse</label>
+    <input id="address" type="text" placeholder="http://fritz.box" required />
+
+    <label for="username">Benutzername</label>
+    <input id="username" type="text" autocomplete="username" required />
+
+    <label for="password">Passwort</label>
+    <input id="password" type="password" autocomplete="current-password" required />
+
+    <div class="actions">
+      <button type="submit">Speichern</button>
+      <button type="button" id="test-btn">Verbindung testen</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status"></p>
+
+  <div class="notice">
+    <p>
+      <strong>Wo werden die Daten gespeichert?</strong><br />
+      Adresse, Benutzername und Passwort werden unverschlüsselt im lokalen
+      Speicher des Add-ons (<code>browser.storage.local</code>) auf diesem
+      Rechner abgelegt. Andere Add-ons und Webseiten haben keinen Zugriff
+      darauf, Schadsoftware mit Zugriff auf dein Benutzerkonto grundsätzlich
+      schon.
+    </p>
+    <p>
+      <strong>Nur im Heimnetz nutzbar</strong><br />
+      Das Add-on spricht die FRITZ!Box direkt im lokalen Netzwerk an. Es
+      funktioniert daher nur, wenn sich dieser Rechner im selben Netz wie die
+      FRITZ!Box befindet (z. B. per WLAN oder VPN nach Hause) – unterwegs
+      ohne Verbindung ins Heimnetz zeigt das Add-on einen Fehler an.
+    </p>
+    <p>
+      <strong>Empfehlung: eigener Benutzer</strong><br />
+      Lege in der FRITZ!Box-Benutzerverwaltung idealerweise einen eigenen
+      Benutzer an, der ausschließlich die Berechtigung „Smart Home“ besitzt
+      (kein Zugriff auf „FRITZ!Box Einstellungen“). Sollten die
+      gespeicherten Zugangsdaten einmal in falsche Hände geraten, lässt sich
+      damit höchstens die Steckdose schalten – nicht die FRITZ!Box
+      administrieren.
+    </p>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
