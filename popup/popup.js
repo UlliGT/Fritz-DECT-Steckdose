@@ -96,13 +96,12 @@ async function loadAndRender() {
 
   const onToggle = async (info, desired, checkbox) => {
     try {
-      const newState = await withSession(address, username, password, (sid) =>
+      await withSession(address, username, password, (sid) =>
         setSwitch(address, sid, info.ain, desired)
       );
-      checkbox.checked = newState;
       if (currentSwitches) {
         const entry = currentSwitches.find((s) => s.ain === info.ain);
-        if (entry) entry.on = newState;
+        if (entry) entry.on = desired;
         await setSwitchCache(address, currentSwitches);
       }
     } catch (err) {
