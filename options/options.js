@@ -66,4 +66,5 @@ testBtn.addEventListener("click", async () => {
   }
 });
 
+document.getElementById("version").textContent = browser.runtime.getManifest().version;
 loadSettings();
