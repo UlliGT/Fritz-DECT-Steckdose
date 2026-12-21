@@ -12,6 +12,7 @@ const contentEl = document.getElementById("content");
 const refreshBtn = document.getElementById("refresh-btn");
 const refreshIcon = document.getElementById("refresh-icon");
 const settingsBtn = document.getElementById("settings-btn");
+const warningEl = document.getElementById("warning");
 const rowTemplate = document.getElementById("switch-row-template");
 
 function renderMessage(message, { withOptionsLink = false } = {}) {
@@ -72,11 +73,17 @@ function renderSwitches(switches, { onToggle }) {
   }
 }
 
+function setWarning(message) {
+  warningEl.textContent = message ?? "";
+  warningEl.hidden = !message;
+}
+
 function setRefreshing(active) {
   refreshIcon.classList.toggle("spinning", active);
 }
 
 async function loadAndRender() {
+  setWarning(null);
   const { address, username, password } = await browser.storage.local.get([
     "address",
     "username",
@@ -138,12 +145,13 @@ async function loadAndRender() {
     renderSwitches(switches, { onToggle });
     await setSwitchCache(address, switches);
   } catch (err) {
-    if (!currentSwitches) {
-      renderMessage(err instanceof AhaError ? err.message : `Fehler: ${err.message}`, {
-        withOptionsLink: err instanceof AhaError,
-      });
+    const message = err instanceof AhaError ? err.message : `Fehler: ${err.message}`;
+    if (currentSwitches) {
+      // Keep the cached list but make clear that it may be out of date.
+      setWarning(`${message} Angezeigt wird der zuletzt bekannte Zustand.`);
+    } else {
+      renderMessage(message, { withOptionsLink: err instanceof AhaError });
     }
-    // Otherwise keep showing the cached list rather than replacing it with an error.
   } finally {
     setRefreshing(false);
   }
